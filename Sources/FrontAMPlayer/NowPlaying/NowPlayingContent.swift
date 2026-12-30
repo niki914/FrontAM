@@ -1317,41 +1317,41 @@ struct NowPlayingContent<ArtworkTransition: ViewModifier>: View {
     }
 
     private var padDismissalHandle: some View {
-        Button(action: closePlayer) {
-            Capsule()
-                .fill(.white.opacity(NowPlayingVisualHierarchy.grabberOpacity))
-                .blendMode(.plusLighter)
-                .frame(width: NowPlayingPadStage.dismissalHandleWidth, height: 4)
-                .padding(.top, 12)
-                .frame(width: 84, height: 28, alignment: .top)
-                .contentShape(.rect)
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel("收起播放器")
-        .accessibilityHint("返回上一页")
-        .accessibilityIdentifier("player.dismiss")
-        .onGeometryChange(for: CGRect.self) {
-            $0.frame(in: .named(NowPlayingContentCoordinateSpace.name))
-        } action: { trackSwipeController.dismissalFrame = $0 }
+        Capsule()
+            .fill(.white.opacity(NowPlayingVisualHierarchy.grabberOpacity))
+            .blendMode(.plusLighter)
+            .frame(width: NowPlayingPadStage.dismissalHandleWidth, height: 4)
+            .padding(.top, 12)
+            .frame(width: 84, height: 28, alignment: .top)
+            .contentShape(.rect)
+            .accessibilityLabel("收起播放器")
+            .accessibilityHint("返回上一页")
+            .accessibilityIdentifier("player.dismiss")
+            .onTapGesture { closePlayer() }
+            .accessibilityAddTraits(.isButton)
+            .accessibilityAction { closePlayer() }
+            .onGeometryChange(for: CGRect.self) {
+                $0.frame(in: .named(NowPlayingContentCoordinateSpace.name))
+            } action: { trackSwipeController.dismissalFrame = $0 }
     }
 
     private func dismissalHandle(layout: ReferenceNowPlayingLayout) -> some View {
-        Button(action: closePlayer) {
-            Capsule()
-                .fill(.white.opacity(NowPlayingVisualHierarchy.grabberOpacity))
-                .blendMode(.plusLighter)
-                .frame(width: layout.width(60), height: NowPlayingDismissalHandleLayout.capsuleHeight)
-                .padding(.top, NowPlayingDismissalHandleLayout.capsuleTop(in: layout))
-                .frame(width: 76, height: NowPlayingDismissalHandleLayout.touchHeight, alignment: .top)
-                .contentShape(.rect)
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel("收起播放器")
-        .accessibilityHint("返回上一页")
-        .accessibilityIdentifier("player.dismiss")
-        .onGeometryChange(for: CGRect.self) {
-            $0.frame(in: .named(NowPlayingContentCoordinateSpace.name))
-        } action: { trackSwipeController.dismissalFrame = $0 }
+        Capsule()
+            .fill(.white.opacity(NowPlayingVisualHierarchy.grabberOpacity))
+            .blendMode(.plusLighter)
+            .frame(width: layout.width(60), height: NowPlayingDismissalHandleLayout.capsuleHeight)
+            .padding(.top, NowPlayingDismissalHandleLayout.capsuleTop(in: layout))
+            .frame(width: 76, height: NowPlayingDismissalHandleLayout.touchHeight, alignment: .top)
+            .contentShape(.rect)
+            .accessibilityLabel("收起播放器")
+            .accessibilityHint("返回上一页")
+            .accessibilityIdentifier("player.dismiss")
+            .onTapGesture { closePlayer() }
+            .accessibilityAddTraits(.isButton)
+            .accessibilityAction { closePlayer() }
+            .onGeometryChange(for: CGRect.self) {
+                $0.frame(in: .named(NowPlayingContentCoordinateSpace.name))
+            } action: { trackSwipeController.dismissalFrame = $0 }
     }
 
     private func rotatingPlayer(
