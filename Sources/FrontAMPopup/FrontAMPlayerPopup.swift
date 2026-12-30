@@ -875,6 +875,7 @@ private struct MiniPlayerControls: View {
                 // so a drag that only reaches the top cannot also dismiss the player.
                 if scrollView.contentOffset.y <= -scrollView.adjustedContentInset.top {
                     queuePanAllowedToDismiss = scrollView.panGestureRecognizer
+                    return true
                 }
                 return false
             }
